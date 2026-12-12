@@ -37,6 +37,7 @@ jobs:
           ditto -c -k --keepParent "dist/RoWrite Revival.app" RoWrite-macOS-arm64.zip
       - name: Package Windows application
         if: runner.os == 'Windows'
+        shell: pwsh
         run: |
           $app = Start-Process 'dist/RoWrite Revival/RoWrite Revival.exe' -PassThru
           try {
