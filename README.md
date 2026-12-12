@@ -22,8 +22,9 @@ Download the ZIP for your computer from [Releases](https://github.com/tr-arman/r
 
 - **Mac with Apple silicon:** unzip, move RoWrite Revival to Applications and
   open it. Allow Bluetooth access when prompted.
-- **Windows x64:** the download isn't ready yet. You can [run from source](#run-from-source)
-  with Python 3.13. Windows Bluetooth sync hasn't been verified yet.
+- **Windows x64:** extract the entire ZIP, then open `RoWrite Revival.exe`
+  inside the extracted folder. Keep the supporting files alongside it.
+  The app opens on Windows, but Bluetooth sync hasn't been verified there yet.
 
 These are preview builds. They have no verified publisher signature or Apple
 notarization. If your computer blocks the app, use the source instructions below

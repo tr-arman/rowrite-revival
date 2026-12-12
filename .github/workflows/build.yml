@@ -31,7 +31,7 @@ jobs:
       - name: Package Mac application
         if: runner.os == 'macOS'
         run: |
-          lipo -verify_arch arm64 "dist/RoWrite Revival.app/Contents/MacOS/RoWrite Revival"
+          lipo "dist/RoWrite Revival.app/Contents/MacOS/RoWrite Revival" -verify_arch arm64
           codesign --force --deep --sign - "dist/RoWrite Revival.app"
           codesign --verify --deep --strict "dist/RoWrite Revival.app"
           ditto -c -k --keepParent "dist/RoWrite Revival.app" RoWrite-macOS-arm64.zip
