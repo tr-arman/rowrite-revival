@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/desktop.py
+!/rowrite.spec
+!/requirements.txt
+!/rowrite_sync/
+!/rowrite_sync/*.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/build.yml

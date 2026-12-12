@@ -1,0 +1,55 @@
+name: Desktop builds
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: macOS-arm64
+          - os: windows-2025
+            platform: Windows-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m PyInstaller --noconfirm rowrite.spec
+      - name: Package Mac application
+        if: runner.os == 'macOS'
+        run: |
+          lipo -verify_arch arm64 "dist/RoWrite Revival.app/Contents/MacOS/RoWrite Revival"
+          codesign --force --deep --sign - "dist/RoWrite Revival.app"
+          codesign --verify --deep --strict "dist/RoWrite Revival.app"
+          ditto -c -k --keepParent "dist/RoWrite Revival.app" RoWrite-macOS-arm64.zip
+      - name: Package Windows application
+        if: runner.os == 'Windows'
+        run: |
+          $app = Start-Process 'dist/RoWrite Revival/RoWrite Revival.exe' -PassThru
+          try {
+            if (!$app.WaitForInputIdle(30000)) { throw 'Startup timed out' }
+            Start-Sleep 3
+            $app.Refresh()
+            if ($app.HasExited -or $app.MainWindowTitle -ne 'RoWrite Revival') { throw 'Main window failed to open' }
+          } finally {
+            if (!$app.HasExited) { $app.CloseMainWindow() | Out-Null }
+          }
+          Compress-Archive -Path 'dist/RoWrite Revival' -DestinationPath RoWrite-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoWrite-${{ matrix.platform }}
+          path: RoWrite-${{ matrix.platform }}.zip
+          if-no-files-found: error
